@@ -299,9 +299,9 @@ const CGC_TECHS = [TECH.reEngine, TECH.cSharp, TECH.python, TECH.subversion, TEC
 export const CAREERS: CareerItem[] = [
   {
     company: 'indie Game incubator',
-    period: '2026年4月~現在',
+    period: '2026年4月~10月',
     startDate: '2026-04-01',
-    endDate: null,
+    endDate: '2026-10-02',
     representativeDate: '2026-04-01',
     details: [
       'インディーゲームの支援プログラムです。',
