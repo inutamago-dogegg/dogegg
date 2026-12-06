@@ -52,5 +52,6 @@ npm run preview   # dist/ をローカルで確認
 ## 注意点
 
 - **import パスの大文字・小文字は実ファイル名と完全に一致させる。** Windows ではずれていてもビルドが通るが、Linux の CI では失敗する。画像を追加したら `git ls-files src/images` で実ファイル名を確認する。
+- **依存を更新したら、Linux でも `npm ci` が通るか確認する。** Windows で作った `package-lock.json` からは wasm 系の optional 依存 (`@emnapi/*` など) が抜けることがあり、CI の `npm ci` が "Missing: ... from lock file" で落ちる。直すときは WSL (Ubuntu) で `npm install --package-lock-only` を実行して lock を作り直す。
 - `src/images/desktop.ini` などの Windows のゴミファイルはコミットしない。
 - このリポジトリでは、コミットと push を毎回確認せずに行ってよい（ユーザーの許可済み）。
