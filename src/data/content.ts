@@ -40,6 +40,8 @@ import SchoolBreakinTagDetail from '@/data/projects/school-breakin-tag.md?raw';
 import RootShooterDetail from '@/data/projects/root-shooter.md?raw';
 import FlashelixIcon from '@/images/Flashelix_CoverImage.gif';
 import AsepriteIcon from '@/images/Aseprite_Icon.png';
+import IchiIchiIchiIcon from '@/images/Ichiichiichi_Icon.jpg';
+import StellaStargazeIcon from '@/images/StellaStargaze_Icon.png';
 
 export type CareerItem = {
   company: string;
@@ -91,6 +93,7 @@ export type ProjectItem = {
   title: string;
   period: string;
   status?: '制作中' | '完成';
+  onSale?: boolean;
   tech: string[];
   member: string;
   outline: string;
@@ -168,7 +171,8 @@ const TECH = {
   competitiveProgramming: '競技プログラミング',
   aseprite: 'Aseprite',
   claude: 'Claude',
-  codex: 'CodeX'
+  codex: 'CodeX',
+  scenario: 'シナリオ',
 } as const;
 
 const GENRE = {
@@ -677,15 +681,27 @@ export const PROJECTS: ProjectYearGroup[] = [
     year: '2026',
     items: [
       {
-        title: 'MissileShift',
-        period: '2026年6月(準備1週間, 制作2日)',
+        title: 'STella stargaze',
+        period: '2026年11月(10日)',
         status: '完成',
-        tech: [TECH.unity, TECH.aseprite, TECH.shader, TECH.claude],
-        member: '7人',
-        outline: '部内春ハッカソンでグラフィックを担当しました',
+        tech: [TECH.scenario],
+        member: '4人',
+        outline: '役割を交換する部内のハッカソンで企画・シナリオを担当しました',
+        playLink: { label: LABELS.play, url: 'https://unityroom.com/games/stella_stargaze' },
         genre: GENRE.game,
-        playLink: { label: LABELS.play, url: 'https://unityroom.com/games/missileshift' },
-        relatedLinks: [{ label: LABELS.related, url: 'https://trap.jp/post/2611/' }]
+        headerImage: StellaStargazeIcon,
+      },
+      {
+        title: '111',
+        period: '2026年4月~2026年11月',
+        status: '完成',
+        onSale: true,
+        tech: [TECH.makeRiddle],
+        member: '7人',
+        outline: '『+1』をテーマにした3つの持ち帰り謎を1つのキットに！',
+        relatedLinks: [{ label: LABELS.related, url: 'https://x.com/C_lock_row/status/2116563598378184956?a=4wGDQ695ymUFGBaQlTs' }],
+        genre: GENRE.riddle,
+        headerImage: IchiIchiIchiIcon,
       },
       {
         title: 'Flashelix',
@@ -699,6 +715,17 @@ export const PROJECTS: ProjectYearGroup[] = [
         playLink: { label: LABELS.play, url: 'https://inutamago-dogegg.itch.io/flashelix' },
         headerImage: FlashelixIcon,
         relatedLinks: [{ label: LABELS.x, url: 'https://x.com/dogegg314/status/2081938112364880060?s=20'}]
+      },
+      {
+        title: 'MissileShift',
+        period: '2026年6月(準備1週間, 制作2日)',
+        status: '完成',
+        tech: [TECH.unity, TECH.aseprite, TECH.shader, TECH.claude],
+        member: '7人',
+        outline: '部内春ハッカソンでグラフィックを担当しました',
+        genre: GENRE.game,
+        playLink: { label: LABELS.play, url: 'https://unityroom.com/games/missileshift' },
+        relatedLinks: [{ label: LABELS.related, url: 'https://trap.jp/post/2611/' }]
       }
     ]
   },
@@ -792,12 +819,12 @@ export const PROJECTS: ProjectYearGroup[] = [
         detailMarkdown: CrossTheCDetail,
         genre: GENRE.game,
         videos: [
-          { type: 'youtube', youtubeId: 'zcgRW9dC-FQ', label: 'プレイ映像' },
-          { type: 'youtube', youtubeId: 'SucxLzZiv94', label: 'PV' },
+          { type: 'youtube', youtubeId: 'TEimLkZYYMw', label: 'プレイ映像' },
+          { type: 'youtube', youtubeId: 'vR0hO3R0XrA', label: 'PV' },
         ],
         playLink: { label: LABELS.play, url: 'https://gameparade.creators-guild.com/works/2763' },
         headerImage: CrossHeader,
-        awards: ['ゲームクリエイター甲子園2024総合大賞ノミネート', 'ゲームクリエイター甲子園2025総合大賞ノミネート', 'indie Game incubator 第6期'],
+        awards: ['ゲームクリエイター甲子園2024総合大賞ノミネート', 'ゲームクリエイター甲子園2025総合大賞ノミネート', 'indie Game incubator 第6期 産学官連携枠'],
         xUrl: 'https://x.com/CrosstheC_trap',
         steamUrl: 'https://store.steampowered.com/app/3382690/Cross_the_C/?l=japanese'
       },
@@ -863,6 +890,7 @@ export const PROJECTS: ProjectYearGroup[] = [
         title: 'Orbit',
         period: '2023年12月 (準備1週間, 制作1週間)',
         status: '完成',
+        onSale: true,
         tech: [TECH.unityUrp, TECH.git, TECH.unirx, TECH.unitask],
         member: '5人(プランナー1人, プログラマー3人, 2Dデザイナー3人, サウンド1人)',
         outline: '星を回りながらその秘密を探るリソース管理アドベンチャー',

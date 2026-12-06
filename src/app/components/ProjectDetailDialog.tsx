@@ -256,7 +256,14 @@ export default function ProjectDetailDialog({
 
             <div>
               <h4 className={`text-sm font-semibold ${config.textMuted} mb-2`}>ジャンル</h4>
-              <Badge className={`${config.badgeBg} border`}>{project.genre}</Badge>
+              <div className="flex items-center gap-2 flex-wrap">
+                <Badge className={`${config.badgeBg} border`}>{project.genre}</Badge>
+                {project.onSale && (
+                  <Badge variant="static" className="text-xs border bg-amber-100 border-amber-300 text-amber-800">
+                    販売中
+                  </Badge>
+                )}
+              </div>
             </div>
 
             <div>

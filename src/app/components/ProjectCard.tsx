@@ -123,6 +123,11 @@ export default function ProjectCard({
                   {project.status}
                 </Badge>
               )}
+              {project.onSale && (
+                <Badge variant="static" className="text-xs border bg-amber-100 border-amber-300 text-amber-800">
+                  販売中
+                </Badge>
+              )}
             </div>
           </div>
           <div className="mb-2 min-w-0">
